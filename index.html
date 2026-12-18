@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management - CRUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Student Management</h1>
+      <p class="subtitle">CRUD Homework (Load, Add, Edit, Update, Delete + LocalStorage)</p>
+    </header>
+
+    <form id="studentForm" class="card form-grid" novalidate>
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" placeholder="e.g. 3" required />
+      </div>
+
+      <div class="form-group">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Dara" required />
+      </div>
+
+      <div class="form-group">
+        <label for="studentAge">Student Age</label>
+        <input type="number" id="studentAge" min="1" max="120" placeholder="e.g. 21" required />
+      </div>
+
+      <div class="form-group">
+        <label for="studentGender">Gender</label>
+        <select id="studentGender" required>
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+
+      <div class="form-actions full-width">
+        <button type="submit" id="submitBtn" class="btn btn-primary">Add Student</button>
+        <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+        <button type="button" id="resetDemoBtn" class="btn btn-outline">Reset Sample Data</button>
+      </div>
+
+      <p id="messageBox" class="message full-width" role="status"></p>
+    </form>
+
+    <section class="card">
+      <div class="table-toolbar">
+        <h2>Students List (<span id="studentCount">0</span>)</h2>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search by ID, Name, or Gender..." />
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
